@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WhatsApp Clone UI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #e5ddd5;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .app-container {
+      width: 90vw;
+      max-width: 1200px;
+      height: 90vh;
+      background: #ffffff;
+      display: flex;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .chat-list {
+      width: 30%;
+      border-right: 1px solid #ddd;
+      display: flex;
+      flex-direction: column;
+      background-color: #f8f9fa;
+    }
+
+    .chat-list-header {
+      padding: 20px;
+      background-color: #075e54;
+      color: white;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .chat-list ul {
+      list-style: none;
+      overflow-y: auto;
+    }
+
+    .chat-item {
+      display: flex;
+      align-items: center;
+      padding: 15px 20px;
+      border-bottom: 1px solid #ddd;
+      cursor: pointer;
+    }
+
+    .chat-item:hover {
+      background-color: #e0f2f1;
+    }
+
+    .chat-item.active {
+      background-color: #dcf8c6;
+    }
+
+    .avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      margin-right: 15px;
+    }
+
+    .chat-info {
+      flex: 1;
+    }
+
+    .chat-name {
+      font-weight: 600;
+    }
+
+    .chat-last-message {
+      font-size: 0.85rem;
+      color: #555;
+    }
+
+    .chat-time {
+      font-size: 0.75rem;
+      color: #888;
+    }
+
+    .chat-window {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background-color: white;
+    }
+
+    .chat-window-header {
+      display: flex;
+      align-items: center;
+      padding: 15px 20px;
+      background-color: #075e54;
+      color: white;
+    }
+
+    .chat-window-header .avatar {
+      margin-right: 15px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      background: #ece5dd;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .message {
+      max-width: 70%;
+      padding: 10px 15px;
+      border-radius: 7.5px;
+      font-size: 0.9rem;
+      position: relative;
+    }
+
+    .message.sent {
+      background-color: #dcf8c6;
+      margin-left: auto;
+    }
+
+    .message.received {
+      background-color: white;
+    }
+
+    .msg-time {
+      font-size: 0.7rem;
+      color: #999;
+      margin-top: 4px;
+      display: block;
+      text-align: right;
+    }
+
+    .chat-input {
+      display: flex;
+      padding: 10px 20px;
+      background-color: #f0f0f0;
+      border-top: 1px solid #ddd;
+    }
+
+    .chat-input input[type="text"] {
+      flex-grow: 1;
+      padding: 10px 15px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    .chat-input button {
+      background-color: #25d366;
+      border: none;
+      margin-left: 10px;
+      padding: 0 15px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .chat-input button svg {
+      width: 22px;
+      height: 22px;
+      fill: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <aside class="chat-list">
+      <header class="chat-list-header">WhatsApp</header>
+      <ul>
+        <li class="chat-item active">
+          <img class="avatar" src="https://i.pravatar.cc/50?img=1" alt="User 1" />
+          <div class="chat-info">
+            <div class="chat-name">Alice</div>
+            <div class="chat-last-message">Hey! Are we still meeting today?</div>
+          </div>
+          <div class="chat-time">12:45 PM</div>
+        </li>
+      </ul>
+    </aside>
+
+    <section class="chat-window">
+      <header class="chat-window-header">
+        <img class="avatar" src="https://i.pravatar.cc/50?img=1" alt="User 1" />
+        <div class="chat-window-name">Alice</div>
+      </header>
+
+      <main class="chat-messages" id="chatMessages">
+        <div class="message received">
+          <p>Hey! Are we still meeting today?</p>
+          <span class="msg-time">12:40 PM</span>
+        </div>
+      </main>
+
+      <footer class="chat-input">
+        <input type="text" placeholder="Type a message" id="messageInput" />
+        <button id="sendBtn">
+          <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px">
+            <path d="M2,21L23,12L2,3v7l15,2l-15,2V21z" />
+          </svg>
+        </button>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    const messageInput = document.getElementById('messageInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const chatMessages = document.getElementById('chatMessages');
+
+    sendBtn.addEventListener('click', () => {
+      const messageText = messageInput.value.trim();
+      if (messageText === "") return;
+
+      // Add sent message
+      const sentMessage = document.createElement('div');
+      sentMessage.classList.add('message', 'sent');
+      sentMessage.innerHTML = `<p>${messageText}</p><span class="msg-time">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>`;
+      chatMessages.appendChild(sentMessage);
+
+      // Clear input
+      messageInput.value = "";
+      messageInput.focus();
+
+      // Auto reply
+      setTimeout(() => {
+        const reply = document.createElement('div');
+        reply.classList.add('message', 'received');
+        reply.innerHTML = `<p>Thank you!</p><span class="msg-time">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>`;
+        chatMessages.appendChild(reply);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }, 800);
+
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    });
+  </script>
+</body>
+</html>
